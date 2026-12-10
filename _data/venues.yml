@@ -7,3 +7,35 @@
 
 "Vision":
   color: "#009f36"
+
+# Publication badges (abbr field set in scripts/fetch_publications.py PUB_EXTRAS)
+# Conferences: green · Journals: teal · Preprints: amber · Series/proceedings: slate
+"WACV":
+  url: https://wacv.thecvf.com/
+  color: "#0f7a4a"
+"ICRA":
+  color: "#0f7a4a"
+"ICPR":
+  color: "#0f7a4a"
+"ICDAR":
+  color: "#0f7a4a"
+"ECML PKDD":
+  color: "#0f7a4a"
+"FIRE":
+  color: "#0f7a4a"
+"KBS":
+  color: "#1f6f8b"
+"MTA":
+  color: "#1f6f8b"
+"Eco. Inf.":
+  color: "#1f6f8b"
+"IJPRAI":
+  color: "#1f6f8b"
+"arXiv":
+  color: "#b4530a"
+"AIP":
+  color: "#5b6b73"
+"Springer":
+  color: "#5b6b73"
+"LNCS":
+  color: "#5b6b73"

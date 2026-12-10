@@ -7,7 +7,7 @@ cv:
   summary: >
     PhD student at Iowa State University researching computer vision, multi-modal representation
     learning, and agricultural AI. Previously a Research Assistant at Indian Statistical Institute,
-    Kolkata. Author of 17 peer-reviewed papers at venues including WACV, ICRA, ICPR, and ICDAR.
+    Kolkata. Author of 20 publications, with papers at WACV, ICRA, ICPR, ICDAR, and ECML PKDD.
 
   social_networks:
     - network: GitHub
@@ -31,7 +31,7 @@ cv:
         end_date: present
         highlights:
           - "Advisor: Prof. Soumik Sarkar (SCSLab)"
-          - "Research focus: Multi-modal plant phenotyping, lighting-robust instance segmentation"
+          - "Research focus: 3D plant reconstruction, lighting-robust instance segmentation, video and EEG seizure analysis"
 
       - institution: University Institute of Technology, Burdwan University
         location: Burdwan, West Bengal, India

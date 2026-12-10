@@ -1,12 +1,82 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Repositories page (_pages/repositories.md).
+# "showcase" drives the cards. Each card shows a live GitHub star count.
+#   repo:  owner/name on GitHub        paper / venue: the related publication
+#   theme: filter group                project_page / demo: optional extra links
+# ─────────────────────────────────────────────────────────────────────────────
+
 github_users:
   - alloydas
 
-repo_description_lines_max: 2
+showcase:
+  - repo: alloydas/CropCode
+    title: CropCode
+    description: Training and testing code for inverse procedural modeling of occluded maize and sorghum plants from RGB, depth and point clouds.
+    language: Python
+    theme: 3D & Agriculture
+    venue: arXiv 2026
+    paper: https://arxiv.org/abs/2612.13988
+    project_page: https://alloydas.github.io/CropCode/
 
-github_repos:
-  - alloydas/alloydas.github.io
-  - alloydas/Fast-Textspotter
-  - alloydas/DA-TextSpotter
-  - alloydas/TESTR_Eval
-  - alloydas/FASTER
-  - alloydas/Tricho-Vision
+  - repo: alloydas/FASTER
+    title: FASTER
+    description: Font-agnostic scene text editing and rendering, replacing text in natural images while keeping its style.
+    language: Python
+    theme: Scene text
+    venue: WACV 2025
+    paper: https://arxiv.org/abs/2308.02905
+
+  - repo: alloydas/Fast-Textspotter
+    title: FastTextSpotter
+    description: A high-efficiency transformer for multilingual scene text spotting, with a faster self-attention unit.
+    language: Python
+    theme: Scene text
+    venue: ICPR 2024
+    paper: https://arxiv.org/abs/2408.14998
+
+  - repo: alloydas/DA-TextSpotter
+    title: DA-TextSpotter
+    description: Domain-agnostic scene text spotting in noisy multi-domain scenes, with the Under-Water Text benchmark.
+    language: Python
+    theme: Scene text
+    venue: ICRA 2024
+    paper: https://arxiv.org/abs/2310.00558
+
+  - repo: alloydas/TESTR_Eval
+    title: Swin-TESTR
+    description: Multi-lingual pre-training for domain-adaptive scene text spotting.
+    language: Python
+    theme: Scene text
+    venue: WACV 2024
+    paper: https://arxiv.org/abs/2310.00917
+
+  - repo: alloydas/Softset-MSER-Based-Occluded-Scene-Text-Spotting
+    title: Soft-set MSER text spotting
+    description: An end-to-end soft-set MSER system for spotting occluded scene text.
+    language: Jupyter Notebook
+    theme: Scene text
+    venue: Knowledge-Based Systems 2024
+    paper: https://doi.org/10.1016/j.knosys.2024.112593
+
+  - repo: alloydas/Tricho-Vision
+    title: Tricho-Vision
+    description: Vision transformers for trichotaxonomy, identifying 76 conservation-priority species from hair microscopy.
+    language: Python
+    theme: Science & tools
+    venue: Ecological Informatics 2025
+    paper: https://doi.org/10.1016/j.ecoinf.2025.103161
+
+  - repo: alloydas/AFM-Visualization
+    title: AFM Simulator
+    description: Interactive 2D and 3D simulators of AFM tip–sample convolution, validated against real Bruker SPM data.
+    language: HTML
+    theme: Science & tools
+    venue: Teaching tool
+    demo: https://afm-visualization.vercel.app/
+
+  - repo: alloydas/alloydas.github.io
+    title: This website
+    description: The source for this site, built on the al-folio Jekyll theme with auto-updating publications.
+    language: HTML
+    theme: Science & tools
+    venue: Website

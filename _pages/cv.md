@@ -1,5 +1,5 @@
 ---
-layout: cv
+layout: cv_modern
 permalink: /cv/
 title: CV
 cv_format: rendercv

@@ -1,0 +1,230 @@
+---
+layout: default
+---
+{% comment %}
+  Modern CV page. Reads the RenderCV-style data in _data/cv.yml (cv.sections.*),
+  the publication counts in _data/pub_stats.yml and the profile links in _data/socials.yml.
+  The original layout is still available as layout: cv.
+{% endcomment %}
+{% assign cv = site.data.cv.cv %}
+{% assign s = cv.sections %}
+{% assign socials = site.data.socials %}
+
+<div class="post cvm">
+  <!-- Profile header -->
+  <header class="cvm-hero">
+    <div class="cvm-photo">
+      {% include figure.liquid loading="eager" path="assets/img/prof_pic_square.jpg" alt=cv.name class="rounded" sizes="160px" cache_bust=true %}
+    </div>
+    <div class="cvm-id">
+      <span class="cvm-eyebrow">Curriculum vitae</span>
+      <h1>{{ cv.name }}</h1>
+      <p class="cvm-label">{{ cv.label }}</p>
+      <p class="cvm-loc"><i class="fa-solid fa-location-dot"></i> {{ cv.location }}</p>
+      <div class="pj-links">
+        {% if page.cv_pdf %}
+          <a class="pj-btn primary" href="{{ page.cv_pdf | relative_url }}" target="_blank" rel="noopener"
+            ><i class="fa-solid fa-file-arrow-down"></i> Download PDF</a
+          >
+        {% endif %}
+        {% if cv.email %}
+          <a class="pj-btn" href="mailto:{{ cv.email }}"><i class="fa-solid fa-envelope"></i> Email</a>
+        {% endif %}
+        {% if socials.linkedin_username %}
+          <a class="pj-btn" href="https://www.linkedin.com/in/{{ socials.linkedin_username }}/" target="_blank" rel="noopener"
+            ><i class="fa-brands fa-linkedin"></i> LinkedIn</a
+          >
+        {% endif %}
+        {% if socials.scholar_userid %}
+          <a class="pj-btn" href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}" target="_blank" rel="noopener"
+            ><i class="ai ai-google-scholar"></i> Scholar</a
+          >
+        {% endif %}
+        {% if socials.github_username %}
+          <a class="pj-btn" href="https://github.com/{{ socials.github_username }}" target="_blank" rel="noopener"
+            ><i class="fa-brands fa-github"></i> GitHub</a
+          >
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if cv.summary %}
+    <p class="cvm-summary">{{ cv.summary }}</p>
+  {% endif %}
+
+  <!-- At a glance -->
+  <div class="pj-stats pj-stats-4">
+    <div>
+      <span class="n">{{ site.data.pub_stats.total }}</span><span class="l">publications</span>
+    </div>
+    <div>
+      <span class="n">{{ site.data.pub_stats.first_author }}</span><span class="l">first-author papers</span>
+    </div>
+    <div>
+      <span class="n">{{ s.Experience | size }}</span><span class="l">research positions</span>
+    </div>
+    <div>
+      <span class="n">{{ s.Awards | size }}</span><span class="l">reviewer roles</span>
+    </div>
+  </div>
+
+  <!-- Education + Experience timelines -->
+  {% assign timeline_sections = 'Experience,Education' | split: ',' %}
+  {% for sec in timeline_sections %}
+    {% assign items = s[sec] %}
+    {% if items %}
+      <section class="cvm-sec">
+        <h2 class="pj-h">
+          {% if sec == 'Education' %}<i class="fa-solid fa-graduation-cap"></i>{% else %}<i class="fa-solid fa-flask"></i>{% endif %}
+          {{ sec }}
+        </h2>
+        <ol class="cvm-timeline">
+          {% for it in items %}
+            <li class="cvm-item">
+              <span class="cvm-dot" aria-hidden="true"></span>
+              <div class="cvm-card">
+                <div class="cvm-when">
+                  {{ it.start_date | default: it.date }}
+                  {% if it.end_date %}– {{ it.end_date | capitalize }}{% endif %}
+                </div>
+                <h3>
+                  {% if sec == 'Education' %}
+                    {{ it.studyType }}, {{ it.area }}
+                  {% else %}
+                    {{ it.position }}
+                  {% endif %}
+                </h3>
+                <p class="cvm-org">
+                  {% assign org = it.institution | default: it.company %}
+                  {% if it.url -%}
+                    <a href="{{ it.url }}" target="_blank" rel="noopener">{{ org }}</a>
+                  {%- else -%}
+                    {{- org -}}
+                  {%- endif %}
+                  {% if it.location -%}
+                    <span class="cvm-place">· {{ it.location }}</span>
+                  {%- endif %}
+                </p>
+                {% if it.highlights %}
+                  <ul>
+                    {% for h in it.highlights %}
+                      <li>{{ h }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endif %}
+  {% endfor %}
+
+  <!-- Publications pointer -->
+  <section class="cvm-sec">
+    <h2 class="pj-h"><i class="fa-solid fa-book-open"></i> Publications</h2>
+    <div class="cvm-pubs">
+      <p>
+        {{ site.data.pub_stats.total }} publications, {{ site.data.pub_stats.first_author }} as first author, including papers at
+        <strong>WACV</strong>, <strong>ICRA</strong>, <strong>ICPR</strong>, <strong>ICDAR</strong> and <strong>ECML PKDD</strong>, and in journals
+        such as <em>Knowledge-Based Systems</em> and <em>Ecological Informatics</em>.
+      </p>
+      <div class="pj-links">
+        <a class="pj-btn primary" href="{{ '/publications/' | relative_url }}">See all publications <span aria-hidden="true">→</span></a>
+        <a class="pj-btn" href="{{ '/projects/' | relative_url }}">Browse projects</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service -->
+  {% if s.Awards %}
+    <section class="cvm-sec">
+      <h2 class="pj-h"><i class="fa-solid fa-user-check"></i> Academic service</h2>
+      <div class="cvm-grid">
+        {% for a in s.Awards %}
+          <div class="cvm-tile">
+            <span class="cvm-when">{{ a.date }}</span>
+            <h3>{{ a.awarder }}</h3>
+            <p>{{ a.summary }}</p>
+          </div>
+        {% endfor %}
+        {% for c in s.Certificates %}
+          <a
+            class="cvm-tile cvm-cert"
+            href="{% if c.url contains '://' %}{{ c.url }}{% else %}{{ c.url | relative_url }}{% endif %}"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="cvm-when"><i class="{{ c.icon | default: 'fa-solid fa-award' }}"></i> Certificate</span>
+            <h3>{{ c.name }}</h3>
+            <p>{{ c.issuer }}</p>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- Skills -->
+  {% if s.Skills %}
+    <section class="cvm-sec">
+      <h2 class="pj-h"><i class="fa-solid fa-screwdriver-wrench"></i> Skills</h2>
+      <div class="cvm-grid">
+        {% for k in s.Skills %}
+          {% case k.level %}
+            {% when 'Expert' -%}
+              {%- assign lv = 100 %}
+            {% when 'Advanced' -%}
+              {%- assign lv = 75 %}
+            {% when 'Intermediate' -%}
+              {%- assign lv = 50 %}
+            {% else -%}
+              {%- assign lv = 40 %}
+          {% endcase %}
+          <div class="cvm-tile">
+            <div class="cvm-skill-head">
+              <i class="{{ k.icon }}"></i>
+              <h3>{{ k.name }}</h3>
+              <span class="cvm-level">{{ k.level }}</span>
+            </div>
+            <div class="cvm-bar" role="img" aria-label="{{ k.level }}"><span style="width: {{ lv }}%"></span></div>
+            <div class="cvm-chips">
+              {% assign kws = k.keywords | split: ', ' %}
+              {% for w in kws -%}
+                <span>{{ w }}</span>
+              {%- endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- Languages + interests -->
+  <section class="cvm-sec cvm-two">
+    {% if s.Languages %}
+      <div>
+        <h2 class="pj-h"><i class="fa-solid fa-language"></i> Languages</h2>
+        <ul class="cvm-plain">
+          {% for l in s.Languages %}
+            <li>
+              <strong>{{ l.name }}</strong> <span>{{ l.summary }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% if s.Interests %}
+      <div>
+        <h2 class="pj-h"><i class="fa-solid fa-lightbulb"></i> Interests</h2>
+        <ul class="cvm-plain">
+          {% for i in s.Interests %}
+            <li>
+              <strong>{{ i.name }}</strong> <span>{{ i.keywords }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </section>
+</div>

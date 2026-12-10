@@ -56,6 +56,42 @@ MANUAL_LINKS = {
     "pal2025icdar":               {"pdf": "icdar2025_hnu_challenge.pdf"},
 }
 
+# Display extras keyed by cite-key: venue badge (abbr), thumbnail in
+# assets/img/publication_preview/ (preview), project page (website) and code.
+# Badge colours live in _data/venues.yml. These survive re-runs of this script.
+PUB_EXTRAS = {
+    "das2026cropcode":            {"abbr": "arXiv", "preview": "cropcode.jpg",
+                                   "website": "https://alloydas.github.io/CropCode/",
+                                   "code": "https://anonymous.4open.science/r/CropCode"},
+    "das2026seeing":              {"abbr": "arXiv", "preview": "seeing_seizures.jpg",
+                                   "website": "https://alloydas.github.io/EEG-seizure-classification/"},
+    "liu2026lightingaware":       {"abbr": "WACV", "preview": "lca.jpg"},
+    "das2026notesbank":           {"abbr": "ECML PKDD", "preview": "notesbank.jpg"},
+    "bhattacharjee2026towards":   {"abbr": "arXiv"},
+    "chowdhury2026deep":          {"abbr": "Springer"},
+    "ghosh2025overview":          {"abbr": "FIRE"},
+    "pal2025icdar":               {"abbr": "ICDAR", "preview": "hnu_challenge.jpg"},
+    "mazumder2025docgraphformer": {"abbr": "ICDAR", "preview": "doc2graphformer.jpg",
+                                   "code": "https://github.com/biswassanket/doc2graphformer"},
+    "mazumder2025docgraphx":      {"abbr": "LNCS", "preview": "doc2graphx.jpg"},
+    "das2025trichovision":        {"abbr": "Eco. Inf.", "preview": "tricho.jpg",
+                                   "code": "https://github.com/alloydas/Tricho-Vision"},
+    "das2025faster":              {"abbr": "WACV", "preview": "faster.jpg",
+                                   "code": "https://github.com/alloydas/FASTER"},
+    "das2024fasttextspotter":     {"abbr": "ICPR", "preview": "fasttextspotter.jpg",
+                                   "code": "https://github.com/alloydas/Fast-Textspotter"},
+    "das2024soft":                {"abbr": "KBS",
+                                   "code": "https://github.com/alloydas/Softset-MSER-Based-Occluded-Scene-Text-Spotting"},
+    "pradhan2024swinsight":       {"abbr": "MTA"},
+    "das2024diving":              {"abbr": "ICRA", "preview": "da_textspotter.jpg",
+                                   "code": "https://github.com/alloydas/DA-TextSpotter"},
+    "das2024harnessing":          {"abbr": "WACV", "preview": "swin_testr.jpg",
+                                   "code": "https://github.com/alloydas/TESTR_Eval"},
+    "shivakumara2022new":         {"abbr": "IJPRAI"},
+    "das2022automatic":           {"abbr": "AIP"},
+    "chowdhury2021unet":          {"abbr": "Springer"},
+}
+
 # Title corrections keyed by DOI (lowercase, no https://doi.org/ prefix).
 # OpenAlex sometimes scrapes junk into a title (e.g. a figure's alt text).
 # The corrected title also drives the cite key and the Scholar-id match.
@@ -347,6 +383,8 @@ def work_to_bibtex(work: dict, index: int, scholar_ids: dict = None) -> str:
     if biblio.get("first_page") and biblio.get("last_page"):
         pages = f"{biblio['first_page']}--{biblio['last_page']}"
 
+    extras = PUB_EXTRAS.get(cite_key, {})
+
     lines = [f"@{bib_type}{{{cite_key},"]
     lines.append(f"  title     = {{{{{clean_latex(title)}}}}},")
     lines.append(f"  author    = {{{authors}}},")
@@ -366,7 +404,12 @@ def work_to_bibtex(work: dict, index: int, scholar_ids: dict = None) -> str:
     if pdf_file: lines.append(f"  pdf       = {{{pdf_file}}},")
     if scholar_id:
         lines.append(f"  google_scholar_id = {{{scholar_id}}},")
-    if pdf_url:  lines.append(f"  html      = {{{pdf_url}}},")
+    # An open-access PDF link is shown as "PDF" unless a self-hosted PDF exists.
+    if pdf_url and not pdf_file:
+        lines.append(f"  pdf       = {{{pdf_url}}},")
+    for field in ("abbr", "preview", "website", "code"):
+        if extras.get(field):
+            lines.append(f"  {field:<9} = {{{extras[field]}}},")
     if abstract: lines.append(f"  abstract  = {{{abstract}}},")
 
     lines.append(f"  selected  = {{{selected}}},")
@@ -401,6 +444,12 @@ def write_pub_stats(works: list) -> None:
         lines.append(f"  - year: {year}")
         lines.append(f"    count: {counts[year]}")
     lines.append(f"total: {sum(counts.values())}")
+
+    first = sum(
+        1 for w in works
+        if ((((w.get("authorships") or [{}])[0].get("author") or {}).get("id")) or "").endswith(OPENALEX_AUTHOR_ID)
+    )
+    lines.append(f"first_author: {first}")
 
     PUB_STATS_PATH.parent.mkdir(parents=True, exist_ok=True)
     PUB_STATS_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
