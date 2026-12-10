@@ -5,6 +5,15 @@
 #   inline: an HTML string (supports <strong>, <a href>, emoji, etc.)
 # ─────────────────────────────────────────────────────────────────────────────
 
+- date: "2026-12-08"
+  inline: >
+    📄 New preprint: <strong>CropCode</strong>, inverse procedural modeling of occluded row crops
+    from sparse RGB, depth and point-cloud observations, is now on arXiv! We also release the
+    <strong>FieldScan</strong> benchmark (30,000 maize and sorghum plants).
+    [<a href="https://arxiv.org/abs/2612.13988">arXiv</a>]
+    [<a href="https://alloydas.github.io/CropCode/">project page</a>]
+    [<a href="https://www.linkedin.com/posts/alloy-das-a512a916b_computervision-3dvision-agriculturalai-ugcPost-7536879804214562816-Lvw7/">LinkedIn</a>]
+
 - date: "2026-10-15"
   inline: >
     📄 New preprint: <strong>Seeing Seizures</strong>, a large-scale study of video and EEG deep learning

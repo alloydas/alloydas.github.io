@@ -52,7 +52,7 @@ cv:
         end_date: present
         highlights:
           - "Advisor: Prof. Soumik Sarkar"
-          - "EmbodiedMAE — multi-modal masked autoencoder for 3D Sorghum plant reconstruction from RGB, depth, and point cloud data"
+          - "CropCode — inverse procedural modeling of occluded maize and sorghum plants from any mix of RGB, depth, and point clouds; releases the 30,000-plant FieldScan benchmark (arXiv:2612.13988, under review)"
           - "Lighting-aware instance segmentation — custom Lighting Convolutional Attention (LCA) module extending SAM (accepted at WACV 2027)"
           - "Seeing Seizures — large-scale benchmark of 10 video and 7 EEG models for rodent seizure detection and Racine severity grading (arXiv:2610.22566, under review)"
 

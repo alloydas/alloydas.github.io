@@ -5,6 +5,17 @@
 % DO NOT EDIT MANUALLY — re-run the script or GitHub Action to refresh
 % ─────────────────────────────────────────────────────────────────
 
+@misc{das2026cropcode,
+  title     = {{CropCode: Inverse Procedural Modeling of Occluded Row Crop Geometry from Sparse Multimodal Field Observations}},
+  author    = {Das, Alloy and Song, Yongyun and Vazquez, Jorge and Jubery, Talukder Zaki and Srivastava, Antriksh and Arshad, Muhammad and Krishnamurthy, Adarsh and Sarkar, Soumik and Beneš, Bedřich and Ganapathysubramanian, Baskar},
+  year      = {2026},
+  arxiv     = {2612.13988},
+  html      = {https://arxiv.org/pdf/2612.13988},
+  abstract  = {Recovering thin, heavily occluded structures from sparse sensing remains an open problem in 3D vision, and row crops are an extreme case: leaves are millimeters thick and up to a meter long, neighboring plants occlude one another, and field campaigns capture only a single photograph, a noisy depth map, or a partial point cloud per plant. We introduce CropCode, which recovers the complete, interpretable procedural model of a plant (leaf count, insertion heights, leaf angles, and surface geometry) from any subset of RGB, depth, and point-cloud observations in a single forward pass. A realistic plant procedural generator serves as both the training data and the output space. We pretrain a masked autoencoder on all modalities of 15,000 generated plants per species (maize and sorghum), distill it into single-sensor students, and fine-tune it on simulated crop rows in which neighboring leaves deform on contact. Row fine-tuning removes 85\% (sorghum) and 92\% (maize) of the error introduced by occluding neighbors. On rows assembled from real plants, fine-tuning on real plants reduces the median height error on held-out maize to 1.6\%, at milliseconds per plant. From a single image, CropCode predicts leaf count within one leaf on 91\% (sorghum) and 97\% (maize) of plants, versus 30\% and 7\% for a two-stage image-to-point-cloud-to-parameters variant. Training on all modalities improves single-sensor predictions, and distillation reduces cross-modal generation loss by 30\% (sorghum) and 44\% (maize). We also release FieldScan, a 30,000-plant, two-species benchmark pairing RGB, depth, and point-cloud captures under simulated row occlusion with exact procedural ground truth. CropCode is a step toward generating plant-level 3D digital assets at field scale for agriculture. Code and project page: https://alloydas.github.io/CropCode/},
+  selected  = {false},
+  bibtex_show = {true},
+}
+
 @misc{das2026seeing,
   title     = {{Seeing Seizures: A Large-Scale Empirical Study of Video and EEG Deep Learning for Automated Rodent Seizure Detection and Severity Grading}},
   author    = {Das, Alloy and Ganguly, Shreyan and Massey, Nyzil and Doan, Hung Phi and Jiang, Zhanhong and Thippeswamy, Thimmasettappa and Sarkar, Soumik},
@@ -75,6 +86,7 @@
   pages     = {28--31},
   doi       = {10.1145/3777867.3778259},
   google_scholar_id = {roLk4NBRz8UC},
+  html      = {https://dl.acm.org/doi/pdf/10.1145/3777867.3778259},
   abstract  = {The rapid rise of social media has unfortunately led to increased online abuse, with memes where images combined with short and provocative texts – becoming a common vehicle for hateful or derogatory content. Detecting such abusive memes is especially challenging in low-resource languages like Bangla, Hindi, Gujarati, and Bodo, where annotated datasets are limited. To address this gap, we develop a multilingual abusive meme dataset for these four Indic languages, annotated with five labels: sentiment, sarcasm, vulgarity, abuse, and target. In the associated shared task, 20 unique teams submitted over 306 system runs. Performance was evaluated using Macro F1, with the best scores reaching 0.6275 (Bangla), 0.6570 (Hindi), 0.6750 (Gujarati) and 0.6312 (Bodo). This article provides a brief overview of the task, dataset construction, system results, and key methodological approaches.},
   selected  = {false},
   bibtex_show = {true},

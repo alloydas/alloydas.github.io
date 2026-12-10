@@ -46,6 +46,7 @@ MANUAL_LINKS = {
     "liu2026lightingaware":       {"arxiv": "2605.20436"},
     "das2026notesbank":           {"arxiv": "2504.09249"},
     "das2026seeing":              {"arxiv": "2610.22566"},
+    "das2026cropcode":            {"arxiv": "2612.13988"},
     "das2025faster":              {"arxiv": "2308.02905"},
     "das2024fasttextspotter":     {"arxiv": "2408.14998"},
     "das2024diving":              {"arxiv": "2310.00558"},
