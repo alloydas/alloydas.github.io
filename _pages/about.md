@@ -1,10 +1,10 @@
 ---
-layout: landing
+layout: about
 title: About
 permalink: /
 subtitle: >
   PhD Student · <a href="https://www.iastate.edu/">Iowa State University</a> ·
-  Advised by <a href="https://www.me.iastate.edu/faculty/soumik-sarkar/">Prof. Soumik Sarkar</a>
+  Advised by <a href="https://www.engineering.iastate.edu/people/profile/soumiks/">Prof. Soumik Sarkar</a>
 
 profile:
   align: right
@@ -23,6 +23,24 @@ selected_papers: true
 social: true
 chart:
   echarts: true
+---
+
+I am a PhD student in the [Department of Mechanical Engineering](https://www.me.iastate.edu/) at **Iowa State University**, working in the [SCSLab](https://self-aware-complex-systems-lab.github.io/) under the supervision of [Prof. Soumik Sarkar](https://www.engineering.iastate.edu/people/profile/soumiks/).
+
+My research lies at the intersection of **computer vision**, **multi-modal representation learning**, and **agricultural AI**. I am currently working on:
+
+- **[CropCode]({{ '/projects/1_project/' | relative_url }})** — inverse procedural modeling that recovers complete, editable 3D maize and sorghum plants from any mix of RGB, depth, and point clouds, even when neighbouring plants hide most of the target. Also releases the 30,000-plant **FieldScan** benchmark. [[arXiv](https://arxiv.org/abs/2612.13988)] [[Project page](https://alloydas.github.io/CropCode/)]
+- **Lighting-robust instance segmentation** — extending SAM with a custom Lighting Convolutional Attention (LCA) module for robust segmentation under challenging illumination conditions. Accepted at **WACV 2027**.
+- **[Seeing Seizures]({{ '/projects/15_project/' | relative_url }})** — a large-scale video vs. EEG deep-learning benchmark for automated rodent seizure detection and severity grading, built on 525 hours of synchronized recordings. [[arXiv](https://arxiv.org/abs/2610.22566)]
+
+Previously, I was a Research Assistant at the [Computer Vision and Pattern Recognition Unit (CVPRU)](https://cvpru.isical.ac.in/), [Indian Statistical Institute, Kolkata](https://www.isical.ac.in/), supervised by [Prof. Umapada Pal](https://www.isical.ac.in/~umapada/). My work there focused on **scene text spotting**, **recognition**, and **editing** — resulting in publications at WACV 2024, WACV 2025, ICRA 2024, and ICPR 2024.
+
+I am a peer reviewer for [*The Visual Computer*](https://www.springer.com/journal/371) and [*Scientific Reports*](https://www.nature.com/srep/) journals, and served as a reviewer for [IEEE INSTCon 2026]({{ '/assets/pdf/certificates/instcon2026_reviewer.pdf' | relative_url }}).
+
+<h2><a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a></h2>
+
+{% include news.liquid limit=true %}
+
 ---
 
 ## Research at a Glance
@@ -137,7 +155,7 @@ chart:
         { "value": 5, "name": "WACV / ICRA / ICPR", "itemStyle": { "color": "#4f8ef7" } },
         { "value": 3, "name": "Journals (KBS / MTA / Eco. Inf.)", "itemStyle": { "color": "#7fcfe8" } },
         { "value": 4, "name": "ICDAR / ECML PKDD (LNCS)", "itemStyle": { "color": "#5cc88a" } },
-        { "value": 3, "name": "Preprints / Workshops", "itemStyle": { "color": "#f7a64f" } },
+        { "value": 4, "name": "Preprints / Workshops", "itemStyle": { "color": "#f7a64f" } },
         { "value": 4, "name": "IJPRAI / AIP / Springer series", "itemStyle": { "color": "#e87c7c" } }
       ]
     }

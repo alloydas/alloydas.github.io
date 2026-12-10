@@ -72,4 +72,4 @@ EEG is marginally better at detecting _whether_ a seizure happens, but video cle
 - **External validation**: 0.979 mean seizure-class F1 (0.972 MCC) with subject-wise 5-fold evaluation on the public RodEpil benchmark, after re-encoding the videos to remove frame-rate shortcuts
 - **Explainability**: Grad-CAM on R(2+1)D-18 puts the activation on the animal during seizure clips
 
-This study builds on the [Seizure Video–EEG Synchronisation]({{ '/projects/14_project/' | relative_url }}) data pipeline. Work done at [SCSLab, Iowa State University](https://sites.google.com/view/scslab-isu/home).
+This study builds on the [Seizure Video–EEG Synchronisation]({{ '/projects/14_project/' | relative_url }}) data pipeline. Work done at [SCSLab, Iowa State University](https://self-aware-complex-systems-lab.github.io/).

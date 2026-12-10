@@ -49,4 +49,4 @@ chart:
 
 > Note: despite the working name ("AFM-AI"), this is a deterministic physics / morphology simulator — there is no learned or ML component.
 
-Work done at [SCSLab, Iowa State University](https://sites.google.com/view/scslab-isu/home).
+Work done at [SCSLab, Iowa State University](https://self-aware-complex-systems-lab.github.io/).

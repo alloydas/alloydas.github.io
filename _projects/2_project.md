@@ -118,4 +118,4 @@ GradCAM shows _why_: under degraded lighting the baseline spreads attention acro
 
 Extreme cases such as complete darkness with point lights are untested. Training needs paired clean/variant images, and synthetic augmentation may not fully cover natural lighting. LCA adds some compute that may matter on edge devices, and video and panoptic segmentation remain future work.
 
-Work done at [SCSLab, Iowa State University](https://sites.google.com/view/scslab-isu/home).
+Work done at [SCSLab, Iowa State University](https://self-aware-complex-systems-lab.github.io/).

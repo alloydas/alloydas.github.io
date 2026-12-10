@@ -17,7 +17,7 @@ Alloy Das, Yongyun Song, Jorge Vazquez, Talukder Zaki Jubery, Antriksh Srivastav
 
 [[arXiv](https://arxiv.org/abs/2612.13988)] [[PDF](https://arxiv.org/pdf/2612.13988)] [[Project page](https://alloydas.github.io/CropCode/)] [[Code](https://anonymous.4open.science/r/CropCode)] [[FieldScan dataset](https://huggingface.co/anonymoussubmission257/CropCode)] [[LinkedIn post](https://www.linkedin.com/posts/alloy-das-a512a916b_computervision-3dvision-agriculturalai-ugcPost-7536879804214562816-Lvw7/)]
 
-**Status:** arXiv preprint (2612.13988), under peer review · Part of my PhD research at [SCSLab, Iowa State University](https://sites.google.com/view/scslab-isu/home)
+**Status:** arXiv preprint (2612.13988), under peer review · Part of my PhD research at [SCSLab, Iowa State University](https://self-aware-complex-systems-lab.github.io/)
 
 ### Problem
 

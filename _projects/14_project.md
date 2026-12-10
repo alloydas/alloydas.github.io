@@ -62,4 +62,4 @@ chart:
 
 > Data foundation for the multimodal seizure-detection benchmark [Seeing Seizures]({{ '/projects/15_project/' | relative_url }}). Note: the report's Fig 8 shows a mean-gap of 167.3 min for RN140-22 that disagrees with Table 5 (84.6 min); the table value is used here.
 
-Work done at [SCSLab, Iowa State University](https://sites.google.com/view/scslab-isu/home).
+Work done at [SCSLab, Iowa State University](https://self-aware-complex-systems-lab.github.io/).
