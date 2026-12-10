@@ -5,6 +5,10 @@ description: Handwritten Notes Understanding competition benchmark
 img: assets/img/hnu_challenge.jpg
 importance: 5
 category: work
+venue: "ICDAR 2025"
+year: 2025
+theme: "Documents"
+paper: "https://doi.org/10.1007/978-3-032-04630-7_32"
 chart:
   echarts: true
 ---

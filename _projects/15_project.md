@@ -5,6 +5,13 @@ description: Large-scale benchmark of video vs. EEG deep learning for rodent sei
 img: assets/img/seeing_seizures.jpg
 importance: 3
 category: work
+venue: "arXiv 2026 · Under review"
+year: 2026
+theme: "Neuroscience"
+featured: true
+project_page: "https://alloydas.github.io/EEG-seizure-classification/"
+paper: "https://arxiv.org/abs/2610.22566"
+tagline: "17 video and EEG models, 525 hours of synchronized recordings: which signal best detects and grades seizures?"
 chart:
   echarts: true
 ---

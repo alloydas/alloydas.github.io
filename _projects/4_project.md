@@ -5,6 +5,11 @@ description: Font-Agnostic Scene Text Editing and Rendering Framework
 img: assets/img/faster.jpg
 importance: 10
 category: work
+venue: "WACV 2025"
+year: 2025
+theme: "Scene text"
+paper: "https://arxiv.org/abs/2308.02905"
+code: "https://github.com/alloydas/FASTER"
 chart:
   echarts: true
 ---

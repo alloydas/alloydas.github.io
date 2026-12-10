@@ -1,0 +1,20 @@
+{%- assign p = include.p -%}
+<div class="pj-links">
+  {%- if p.project_page %}
+    <a class="pj-btn primary" href="{{ p.project_page }}" target="_blank" rel="noopener">Project page <span aria-hidden="true">↗</span></a>
+  {%- endif %}
+  {%- if p.paper %}
+    <a class="pj-btn" href="{{ p.paper }}" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i> Paper</a>
+  {%- endif %}
+  {%- if p.code %}
+    <a class="pj-btn" href="{{ p.code }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
+  {%- endif %}
+  {%- if p.demo %}
+    <a class="pj-btn{% unless p.project_page %} primary{% endunless %}" href="{{ p.demo }}" target="_blank" rel="noopener"
+      >Live demo <span aria-hidden="true">↗</span></a
+    >
+  {%- endif %}
+  {%- unless p.redirect %}
+    <a class="pj-btn ghost" href="{{ p.url | relative_url }}">Details <span aria-hidden="true">→</span></a>
+  {%- endunless %}
+</div>

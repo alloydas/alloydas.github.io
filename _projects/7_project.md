@@ -5,6 +5,10 @@ description: Benchmarking Neural Transcription and Search for scientific notes
 img: assets/img/notesbank.jpg
 importance: 8
 category: work
+venue: "ECML PKDD 2026"
+year: 2026
+theme: "Documents"
+paper: "https://arxiv.org/abs/2504.09249"
 chart:
   echarts: true
 ---

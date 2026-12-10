@@ -5,6 +5,12 @@ description: WACV 2027 · Lighting-robust SAM via Lighting Convolutional Attenti
 img: assets/img/lca.jpg
 importance: 2
 category: work
+venue: "WACV 2027"
+year: 2027
+theme: "Robust perception"
+featured: true
+paper: "https://arxiv.org/abs/2605.20436"
+tagline: "A lightweight attention adapter that keeps SAM accurate at night, in shadow and under harsh artificial light."
 chart:
   echarts: true
 ---

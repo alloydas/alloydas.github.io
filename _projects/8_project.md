@@ -5,6 +5,11 @@ description: Bridging graph learning with transformer attention for document und
 img: assets/img/doc2graphformer.jpg
 importance: 6
 category: work
+venue: "ICDAR 2025"
+year: 2025
+theme: "Documents"
+paper: "https://doi.org/10.1007/978-3-032-04627-7_29"
+code: "https://github.com/biswassanket/doc2graphformer"
 chart:
   echarts: true
 ---

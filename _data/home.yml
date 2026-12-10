@@ -7,7 +7,7 @@
 
 announcement:
   text: "New on arXiv: <strong>CropCode</strong>, 3D procedural plant reconstruction for occluded crop rows."
-  link: /projects/1_project/
+  link: https://alloydas.github.io/CropCode/
   link_text: Learn more
 
 hero:
@@ -110,7 +110,7 @@ research:
         depth and point clouds, even when neighbours in a row hide most of the plant.
       image: assets/img/embodiedmae.jpg
       image_alt: Masked autoencoder reconstructions of sorghum plants
-      url: /projects/1_project/
+      url: https://alloydas.github.io/CropCode/
       link_text: Learn more
       size: wide
       dark: true

@@ -5,6 +5,11 @@ description: Multi-lingual pre-training for domain-adaptive text spotting
 img: assets/img/swin_testr.jpg
 importance: 13
 category: work
+venue: "WACV 2024"
+year: 2024
+theme: "Scene text"
+paper: "https://arxiv.org/abs/2310.00917"
+code: "https://github.com/alloydas/TESTR_Eval"
 chart:
   echarts: true
 ---

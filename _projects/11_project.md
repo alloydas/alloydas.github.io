@@ -5,6 +5,11 @@ description: Domain-agnostic scene text spotting in multi-domain noisy scenes
 img: assets/img/da_textspotter.jpg
 importance: 12
 category: work
+venue: "ICRA 2024"
+year: 2024
+theme: "Scene text"
+paper: "https://arxiv.org/abs/2310.00558"
+code: "https://github.com/alloydas/DA-TextSpotter"
 chart:
   echarts: true
 ---

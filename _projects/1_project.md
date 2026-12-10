@@ -2,9 +2,18 @@
 layout: page
 title: CropCode
 description: Inverse procedural modeling of occluded row crops from any mix of RGB, depth and point clouds
-img: assets/img/embodiedmae.jpg
+img: assets/img/cropcode_teaser.jpg
 importance: 1
 category: work
+venue: "arXiv 2026 · Under review"
+year: 2026
+theme: "3D & Agriculture"
+featured: true
+project_page: "https://alloydas.github.io/CropCode/"
+redirect: "https://alloydas.github.io/CropCode/"
+paper: "https://arxiv.org/abs/2612.13988"
+code: "https://anonymous.4open.science/r/CropCode"
+tagline: "Recover a complete, editable 3D plant from one photo, depth map or partial scan, even inside a crowded crop row."
 related_publications: false
 chart:
   echarts: true

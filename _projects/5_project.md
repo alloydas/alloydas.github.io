@@ -5,6 +5,11 @@ description: Computer vision for trichotaxonomy and wildlife conservation
 img: assets/img/tricho.jpg
 importance: 7
 category: work
+venue: "Ecological Informatics 2025"
+year: 2025
+theme: "Science & tools"
+paper: "https://doi.org/10.1016/j.ecoinf.2025.103161"
+code: "https://github.com/alloydas/Tricho-Vision"
 chart:
   echarts: true
 ---

@@ -29,7 +29,7 @@ I am a PhD student in the [Department of Mechanical Engineering](https://www.me.
 
 My research lies at the intersection of **computer vision**, **multi-modal representation learning**, and **agricultural AI**. I am currently working on:
 
-- **[CropCode]({{ '/projects/1_project/' | relative_url }})** — inverse procedural modeling that recovers complete, editable 3D maize and sorghum plants from any mix of RGB, depth, and point clouds, even when neighbouring plants hide most of the target. Also releases the 30,000-plant **FieldScan** benchmark. [[arXiv](https://arxiv.org/abs/2612.13988)] [[Project page](https://alloydas.github.io/CropCode/)]
+- **[CropCode](https://alloydas.github.io/CropCode/)** — inverse procedural modeling that recovers complete, editable 3D maize and sorghum plants from any mix of RGB, depth, and point clouds, even when neighbouring plants hide most of the target. Also releases the 30,000-plant **FieldScan** benchmark. [[arXiv](https://arxiv.org/abs/2612.13988)] [[Project page](https://alloydas.github.io/CropCode/)]
 - **Lighting-robust instance segmentation** — extending SAM with a custom Lighting Convolutional Attention (LCA) module for robust segmentation under challenging illumination conditions. Accepted at **WACV 2027**.
 - **[Seeing Seizures]({{ '/projects/15_project/' | relative_url }})** — a large-scale video vs. EEG deep-learning benchmark for automated rodent seizure detection and severity grading, built on 525 hours of synchronized recordings. [[arXiv](https://arxiv.org/abs/2610.22566)]
 

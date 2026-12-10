@@ -5,6 +5,10 @@ description: A multilingual graph-based framework for form understanding
 img: assets/img/doc2graphx.jpg
 importance: 9
 category: work
+venue: "LNCS 2025"
+year: 2025
+theme: "Documents"
+paper: "https://doi.org/10.1007/978-3-031-94139-9_24"
 chart:
   echarts: true
 ---

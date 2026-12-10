@@ -5,6 +5,11 @@ description: High-Efficiency Transformer for Multilingual Scene Text Spotting
 img: assets/img/fasttextspotter.jpg
 importance: 11
 category: work
+venue: "ICPR 2024"
+year: 2024
+theme: "Scene text"
+paper: "https://arxiv.org/abs/2408.14998"
+code: "https://github.com/alloydas/Fast-Textspotter"
 chart:
   echarts: true
 ---

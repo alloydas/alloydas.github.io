@@ -5,6 +5,11 @@ description: Browser-based simulator of AFM tip-geometry artifacts via Minkowski
 img: assets/img/afm_simulator.jpg
 importance: 4
 category: work
+venue: "Teaching tool"
+year: 2026
+theme: "Science & tools"
+demo: "https://afm-visualization.vercel.app/"
+code: "https://github.com/alloydas/AFM-Visualization"
 chart:
   echarts: true
 ---

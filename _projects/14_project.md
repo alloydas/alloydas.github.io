@@ -5,6 +5,9 @@ description: Multimodal EEG + video pipeline for seizure data-distribution analy
 img: assets/img/eeg_pipeline.jpg
 importance: 3
 category: work
+venue: "Data pipeline"
+year: 2026
+theme: "Neuroscience"
 chart:
   echarts: true
 ---
