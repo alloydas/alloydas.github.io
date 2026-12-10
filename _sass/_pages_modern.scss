@@ -638,3 +638,233 @@ a.cvm-tile {
     margin-left: 0;
   }
 }
+
+/* ── About (_layouts/about_modern.liquid) ─────────────────────────────────── */
+
+.abm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-top: 1rem;
+
+  article h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 2.25rem 0 1rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--pj-g1);
+
+    a {
+      color: inherit !important;
+    }
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--pj-border);
+    }
+  }
+
+  .abm-body {
+    font-size: 1.02rem;
+    line-height: 1.65;
+
+    a {
+      color: var(--pj-g2);
+    }
+
+    strong {
+      color: var(--global-text-color);
+    }
+
+    ul {
+      padding-left: 1.2rem;
+
+      li {
+        margin-bottom: 0.55rem;
+      }
+
+      li::marker {
+        color: var(--pj-g2);
+      }
+    }
+  }
+}
+
+.abm-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  border: 1px solid var(--pj-border);
+  border-radius: 20px;
+  background:
+    radial-gradient(70% 100% at 100% 0%, rgba(143, 209, 79, 0.16) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(47, 168, 104, 0.12) 0%, rgba(47, 168, 104, 0.02) 100%);
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    color: var(--pj-g1);
+    background: linear-gradient(100deg, var(--pj-g1) 0%, var(--pj-g2) 55%, var(--pj-g3) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .abm-sub {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--global-text-color-light);
+
+    a {
+      color: var(--pj-g2);
+    }
+  }
+
+  .pj-links {
+    margin-top: 0.5rem;
+  }
+}
+
+.abm-profile {
+  padding: 0.6rem;
+  border: 1px solid var(--pj-border);
+  border-radius: 18px;
+  background: var(--pj-card);
+  box-shadow: var(--pj-shadow);
+
+  img {
+    border-radius: 12px;
+  }
+
+  .more-info {
+    margin-top: 0.6rem;
+    text-align: center;
+    font-size: 0.9rem;
+
+    p {
+      margin: 0.15rem 0;
+    }
+
+    a {
+      color: var(--pj-g2);
+    }
+  }
+}
+
+/* News as stacked cards */
+.abm .news {
+  .table-responsive {
+    max-height: none !important;
+  }
+
+  table,
+  tbody {
+    display: block;
+    width: 100%;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0.9rem;
+    align-items: start;
+    margin-bottom: 0.6rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--pj-border);
+    border-radius: 14px;
+    background: var(--pj-card);
+  }
+
+  th,
+  td {
+    display: block;
+    width: auto !important;
+    padding: 0 !important;
+    border: 0;
+  }
+
+  th {
+    justify-self: start;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem !important;
+    border-radius: 999px;
+    background: var(--pj-chip-bg);
+    color: var(--pj-g1);
+    white-space: nowrap;
+  }
+
+  td {
+    font-size: 0.95rem;
+
+    a {
+      color: var(--pj-g2);
+    }
+  }
+}
+
+/* Charts in cards */
+.abm .abm-body > .row {
+  row-gap: 1rem;
+
+  > [class*="col-"] > p:first-child {
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+    color: var(--pj-g1);
+  }
+
+  > [class*="col-"] {
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border: 1px solid var(--pj-border);
+    border-radius: 16px;
+    background: var(--pj-card);
+    box-shadow: var(--pj-shadow);
+    background-clip: padding-box;
+  }
+}
+
+@media (min-width: 576px) {
+  .abm .abm-body > .row {
+    flex-wrap: nowrap;
+    gap: 1rem;
+    margin-left: 0;
+    margin-right: 0;
+
+    > [class*="col-"] {
+      flex: 1 1 0;
+      max-width: none;
+    }
+  }
+}
+
+.abm-social .contact-icons a {
+  color: var(--pj-g2) !important;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--pj-g1) !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .abm .news tr {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .abm-profile {
+    float: none !important;
+    margin: 0 auto 1rem !important;
+    max-width: 260px;
+  }
+}

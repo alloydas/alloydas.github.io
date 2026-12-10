@@ -1,5 +1,5 @@
 ---
-layout: about
+layout: about_modern
 title: About
 permalink: /
 subtitle: >
@@ -52,18 +52,19 @@ I am a peer reviewer for [*The Visual Computer*](https://www.springer.com/journa
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis" },
   "grid": { "left": "5%", "right": "5%", "bottom": "10%", "containLabel": true },
   "xAxis": {
     "type": "category",
     "data": [{% for y in site.data.pub_stats.years %}"{{ y.year }}"{% unless forloop.last %}, {% endunless %}{% endfor %}],
-    "axisLabel": { "color": "#666" }
+    "axisLabel": { "color": "#8a948f" }
   },
   "yAxis": {
     "type": "value",
     "name": "Papers",
     "minInterval": 1,
-    "axisLabel": { "color": "#666" }
+    "axisLabel": { "color": "#8a948f" }
   },
   "series": [
     {
@@ -76,8 +77,8 @@ I am a peer reviewer for [*The Visual Computer*](https://www.springer.com/journa
           "type": "linear",
           "x": 0, "y": 0, "x2": 0, "y2": 1,
           "colorStops": [
-            { "offset": 0, "color": "#4f8ef7" },
-            { "offset": 1, "color": "#7fcfe8" }
+            { "offset": 0, "color": "#2fa868" },
+            { "offset": 1, "color": "#8fd14f" }
           ]
         },
         "borderRadius": [4, 4, 0, 0]
@@ -95,17 +96,18 @@ I am a peer reviewer for [*The Visual Computer*](https://www.springer.com/journa
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": {},
   "radar": {
     "indicator": [
       { "name": "Computer Vision", "max": 10 },
       { "name": "Deep Learning", "max": 10 },
-      { "name": "Multi-modal Learning", "max": 10 },
+      { "name": "Multi-modal", "max": 10 },
       { "name": "Scene Text Spotting", "max": 10 },
       { "name": "Agricultural AI", "max": 10 },
       { "name": "3D Reconstruction", "max": 10 }
     ],
-    "radius": "65%"
+    "radius": "52%"
   },
   "series": [
     {
@@ -114,9 +116,9 @@ I am a peer reviewer for [*The Visual Computer*](https://www.springer.com/journa
         {
           "value": [9, 9, 8, 9, 7, 6],
           "name": "Expertise",
-          "areaStyle": { "opacity": 0.3 },
-          "lineStyle": { "color": "#4f8ef7", "width": 2 },
-          "itemStyle": { "color": "#4f8ef7" }
+          "areaStyle": { "opacity": 0.25, "color": "#8fd14f" },
+          "lineStyle": { "color": "#2fa868", "width": 2 },
+          "itemStyle": { "color": "#0f7a4a" }
         }
       ]
     }
@@ -134,6 +136,7 @@ I am a peer reviewer for [*The Visual Computer*](https://www.springer.com/journa
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "item", "formatter": "{b}: {c} papers ({d}%)" },
   "legend": {
     "orient": "vertical",
@@ -146,17 +149,17 @@ I am a peer reviewer for [*The Visual Computer*](https://www.springer.com/journa
       "radius": ["35%", "60%"],
       "center": ["38%", "50%"],
       "avoidLabelOverlap": true,
-      "itemStyle": { "borderRadius": 6, "borderColor": "#fff", "borderWidth": 2 },
+      "itemStyle": { "borderRadius": 6, "borderColor": "rgba(255,255,255,0.6)", "borderWidth": 2 },
       "label": { "show": false },
       "emphasis": {
         "label": { "show": true, "fontSize": 13, "fontWeight": "bold" }
       },
       "data": [
-        { "value": 5, "name": "WACV / ICRA / ICPR", "itemStyle": { "color": "#4f8ef7" } },
-        { "value": 3, "name": "Journals (KBS / MTA / Eco. Inf.)", "itemStyle": { "color": "#7fcfe8" } },
-        { "value": 4, "name": "ICDAR / ECML PKDD (LNCS)", "itemStyle": { "color": "#5cc88a" } },
-        { "value": 4, "name": "Preprints / Workshops", "itemStyle": { "color": "#f7a64f" } },
-        { "value": 4, "name": "IJPRAI / AIP / Springer series", "itemStyle": { "color": "#e87c7c" } }
+        { "value": 5, "name": "WACV / ICRA / ICPR", "itemStyle": { "color": "#0f7a4a" } },
+        { "value": 3, "name": "Journals (KBS / MTA / Eco. Inf.)", "itemStyle": { "color": "#1f6f8b" } },
+        { "value": 4, "name": "ICDAR / ECML PKDD (LNCS)", "itemStyle": { "color": "#2fa868" } },
+        { "value": 4, "name": "Preprints / Workshops", "itemStyle": { "color": "#b4530a" } },
+        { "value": 4, "name": "IJPRAI / AIP / Springer series", "itemStyle": { "color": "#5b6b73" } }
       ]
     }
   ]

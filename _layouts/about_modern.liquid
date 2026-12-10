@@ -1,0 +1,85 @@
+---
+layout: default
+---
+{% comment %}
+  About page in the site's green card style (same structure as layout: about).
+  Styles live in _sass/_pages_modern.scss under .abm.
+{% endcomment %}
+{% assign cite_total = 0 %}
+{% for p in site.data.citations.papers %}
+  {% assign cite_total = cite_total | plus: p[1].citations %}
+{% endfor %}
+
+<div class="post abm">
+  <header class="abm-hero">
+    <span class="cvm-eyebrow">Computer vision · Multi-modal learning · Agricultural AI</span>
+    <h1>
+      {% if site.title == 'blank' %}
+        {{ site.first_name }}
+        {{ site.middle_name }}
+        {{ site.last_name }}
+      {% else %}
+        {{ site.title }}
+      {% endif %}
+    </h1>
+    <p class="abm-sub">{{ page.subtitle }}</p>
+    <div class="pj-links">
+      <a class="pj-btn primary" href="{{ '/projects/' | relative_url }}">Explore projects <span aria-hidden="true">→</span></a>
+      <a class="pj-btn" href="{{ '/publications/' | relative_url }}"><i class="fa-regular fa-file-lines"></i> Publications</a>
+      <a class="pj-btn" href="{{ '/assets/pdf/Alloy_Das_Curriculum_Vitae.pdf' | relative_url }}" target="_blank" rel="noopener"
+        ><i class="fa-solid fa-file-arrow-down"></i> CV</a
+      >
+    </div>
+  </header>
+
+  <div class="pj-stats pj-stats-4">
+    <div>
+      <span class="n">{{ site.data.pub_stats.total }}</span><span class="l">publications</span>
+    </div>
+    <div>
+      <span class="n">{{ site.data.pub_stats.first_author }}</span><span class="l">first-author papers</span>
+    </div>
+    <div>
+      <span class="n">{{ cite_total }}</span><span class="l">citations (Scholar)</span>
+    </div>
+    <div><span class="n">3×</span><span class="l">WACV papers</span></div>
+  </div>
+
+  <article>
+    {% if page.profile %}
+      <div class="profile abm-profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
+        {% if page.profile.image %}
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px) 30vw, 95vw{% endcapture %}
+          {%
+            include figure.liquid loading="eager" path=profile_image_path class="img-fluid" sizes=sizes alt="Portrait of Alloy Das"
+            cache_bust=true
+          %}
+        {% endif %}
+        {% if page.profile.more_info %}
+          <div class="more-info">{{ page.profile.more_info }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="clearfix abm-body">{{ content }}</div>
+
+    <!-- Selected papers -->
+    {% if page.selected_papers %}
+      <h2>
+        <a href="{{ '/publications/' | relative_url }}">Selected Publications</a>
+      </h2>
+      <div class="publications pubs-modern abm-selected">
+        {% bibliography --group_by none --query @*[selected=true]* %}
+      </div>
+    {% endif %}
+
+    <!-- Social -->
+    {% if page.social %}
+      <div class="social abm-social">
+        <div class="contact-icons">{% social_links %}</div>
+        <div class="contact-note">{{ site.contact_note }}</div>
+      </div>
+    {% endif %}
+  </article>
+</div>
