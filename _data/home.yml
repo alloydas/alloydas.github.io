@@ -1,0 +1,174 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Content for the landing-style home page (_layouts/landing.liquid).
+# Edit text here; links starting with "/" are resolved against the site URL.
+# The "News" block reads _data/news.yml, and the publication count reads
+# _data/pub_stats.yml, so those stay in sync automatically.
+# ─────────────────────────────────────────────────────────────────────────────
+
+announcement:
+  text: "New on arXiv: <strong>CropCode</strong>, 3D procedural plant reconstruction for occluded crop rows."
+  link: /projects/1_project/
+  link_text: Learn more
+
+hero:
+  eyebrow: "PhD student · Iowa State University"
+  title: Computer vision that holds up outside the lab.
+  lede: >-
+    I build models that keep working in harsh light, in crowded crop rows and on
+    messy multi-modal data, from foundation-model adapters to 3D plant reconstruction.
+  buttons:
+    - text: Explore research
+      url: /projects/
+      style: primary
+    - text: Download CV
+      url: /assets/pdf/Alloy_Das_Curriculum_Vitae.pdf
+      style: ghost
+
+# The first stat's number comes from _data/pub_stats.yml (total) when "from_pub_stats" is true.
+stats:
+  - label: Publications
+    from_pub_stats: true
+  - number: "3×"
+    label: WACV papers
+  - number: "3"
+    label: Reviewer roles
+
+spotlights:
+  - badge: "New · arXiv 2026"
+    badge_style: new
+    title: CropCode
+    sub: >-
+      Recovering the complete, editable procedural model of a maize or sorghum plant
+      from any mix of RGB, depth and point clouds, even inside a crowded crop row.
+    image: assets/img/embodiedmae.jpg
+    image_alt: Reconstructions of sorghum plants from partial observations
+    links:
+      - text: Project page
+        url: https://alloydas.github.io/CropCode/
+      - text: Read on arXiv
+        url: https://arxiv.org/abs/2612.13988
+      - text: LinkedIn post
+        url: https://www.linkedin.com/posts/alloy-das-a512a916b_computervision-3dvision-agriculturalai-ugcPost-7536879804214562816-Lvw7/
+    points:
+      - title: Output the recipe, not a point cloud.
+        text: Leaf count, insertion heights, leaf angles and surface geometry, decoded into a 3D plant in milliseconds.
+      - title: Built for crowded rows.
+        text: Row fine-tuning removes <b>85%</b> (sorghum) and <b>92%</b> (maize) of the error caused by occluding neighbours.
+      - title: One photo is enough.
+        text: Leaf count within one leaf on <b>97%</b> of maize plants, plus the new 30,000-plant <b>FieldScan</b> benchmark.
+  - badge: "Accepted at WACV 2027"
+    title: Lighting-aware SAM
+    sub: >-
+      A lightweight attention adapter that keeps the Segment Anything Model accurate
+      at night, in shadow and under harsh artificial light.
+    image: assets/img/lca_compare.jpg
+    image_alt: Low-contrast scene where the SAM baseline floods the background while the lighting-aware model isolates the target
+    links:
+      - text: Project page
+        url: /projects/2_project/
+      - text: Read on arXiv
+        url: https://arxiv.org/abs/2605.20436
+    points:
+      - title: Keep the backbone frozen.
+        text: Channel, spatial and edge-contrast gates are added to the last two ViT blocks, starting as an exact copy of SAM.
+      - title: Train on lighting pairs.
+        text: Clean and relit images share one ground truth, including a new Unity dataset rendered under four lighting levels.
+      - title: Best on four benchmarks.
+        text: Instance IoU on relit Cityscapes rises from <b>0.235 to 0.380</b>, a <b>61.7%</b> gain.
+  - badge: "arXiv 2026 · Under review"
+    title: Seeing Seizures
+    sub: >-
+      A large-scale study of video and EEG deep learning for automated rodent seizure
+      detection and severity grading.
+    image: assets/img/seeing_seizures.jpg
+    image_alt: Overview of the synchronized video and EEG cohort and the benchmark design
+    links:
+      - text: Project page
+        url: /projects/15_project/
+      - text: Read on arXiv
+        url: https://arxiv.org/abs/2610.22566
+    points:
+      - title: 525 hours of recordings.
+        text: Synchronized video and EEG from 20 rats, cut into <b>24,131</b> paired clips.
+      - title: 17 models, one protocol.
+        text: Ten video backbones and seven EEG models trained under a matched 12-epoch budget.
+      - title: Video wins on severity.
+        text: Both detect seizures at about <b>0.97</b> F1, but video leads 5-class grading by about <b>0.10</b>.
+
+research:
+  eyebrow: Research
+  title: "One thread: perception that survives the real world."
+  sub: >-
+    From farms to neuroscience labs to street scenes, each project asks how a model
+    behaves when the data stops being clean.
+  # size: wide (2/3 width) or narrow (1/3 width); dark: true for the dark tile style
+  tiles:
+    - tag: Agricultural AI
+      title: "CropCode: procedural 3D plant reconstruction."
+      text: >-
+        Recovering complete, editable maize and sorghum plants from any mix of RGB,
+        depth and point clouds, even when neighbours in a row hide most of the plant.
+      image: assets/img/embodiedmae.jpg
+      image_alt: Masked autoencoder reconstructions of sorghum plants
+      url: /projects/1_project/
+      link_text: Learn more
+      size: wide
+      dark: true
+    - tag: Robust perception
+      title: Foundation models under bad light.
+      text: Adapters and paired training that make SAM robust without retraining its backbone.
+      url: /projects/2_project/
+      link_text: Learn more
+      size: narrow
+    - tag: Neuroscience
+      title: Video meets EEG.
+      text: Benchmarking which signal best grades seizures in preclinical studies.
+      url: /projects/15_project/
+      link_text: Learn more
+      size: narrow
+    - tag: "Before Iowa State · ISI Kolkata"
+      title: Reading text in the wild.
+      text: >-
+        Two years at the Indian Statistical Institute on scene text spotting,
+        recognition and editing, with papers at WACV 2024, WACV 2025, ICRA 2024 and ICPR 2024.
+      url: /publications/
+      link_text: View publications
+      size: wide
+      dark: true
+
+news:
+  title: News
+  limit: 4
+
+bio:
+  eyebrow: Meet the researcher
+  title: From reading text in the wild to reconstructing plants in the field.
+  image: assets/img/prof_pic.jpg
+  text: >-
+    I am a PhD student in the <a href="https://www.me.iastate.edu/">Department of Mechanical Engineering</a>
+    at Iowa State University, working in the <a href="https://sites.google.com/view/scslab-isu/home">SCSLab</a>
+    with <a href="https://www.me.iastate.edu/faculty/soumik-sarkar/">Prof. Soumik Sarkar</a>.
+    Before that, I was a Research Assistant at the
+    <a href="https://cvpru.isical.ac.in/">Computer Vision and Pattern Recognition Unit</a>,
+    Indian Statistical Institute, Kolkata, with <a href="https://www.isical.ac.in/~umapada/">Prof. Umapada Pal</a>.
+    I review for <i>The Visual Computer</i>, <i>Scientific Reports</i> and
+    <a href="/assets/pdf/certificates/instcon2026_reviewer.pdf">IEEE INSTCon 2026</a>.
+  chips:
+    - Foundation models
+    - Multi-modal learning
+    - 3D vision
+    - Agricultural AI
+  link: /cv/
+  link_text: Read full profile
+
+cta:
+  title: Looking for Summer 2027 research internships.
+  text: I'd love to work on foundation models, multi-modal learning and robust perception. Collaborations are welcome too.
+  buttons:
+    - text: Connect on LinkedIn
+      url: https://www.linkedin.com/in/alloy-das-a512a916b/
+      style: primary
+    - text: Download CV
+      url: /assets/pdf/Alloy_Das_Curriculum_Vitae.pdf
+      style: ghost
+  email: alloyuit@gmail.com

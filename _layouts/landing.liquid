@@ -1,0 +1,159 @@
+---
+layout: default
+---
+{% assign home = site.data.home %}
+<div class="landing">
+  {% if home.announcement %}
+    <div class="landing-announce">
+      {{ home.announcement.text }}
+      {% if home.announcement.link %}
+        <a href="{% include landing_url.liquid url=home.announcement.link %}">{{ home.announcement.link_text | default: 'Learn more' }} ›</a>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <!-- Hero -->
+  <section class="landing-hero">
+    <span class="landing-eyebrow">
+      {%- if site.title == 'blank' -%}
+        {{ site.first_name }}
+        {{ site.middle_name }}
+        {{ site.last_name }}
+      {%- else -%}
+        {{ site.title }}
+      {%- endif %}
+      · {{ home.hero.eyebrow -}}
+    </span>
+    <h1>{{ home.hero.title }}</h1>
+    <p class="landing-lede">{{ home.hero.lede }}</p>
+    <div class="landing-ctas">
+      {% for b in home.hero.buttons %}
+        <a class="landing-btn {{ b.style }}" href="{% include landing_url.liquid url=b.url %}">{{ b.text }}</a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="landing-stats">
+    {% for s in home.stats %}
+      <div class="landing-stat">
+        <span class="n">
+          {%- if s.from_pub_stats %}{{ site.data.pub_stats.total }}{% else %}{{ s.number }}{% endif -%}
+        </span>
+        <span class="l">{{ s.label }}</span>
+      </div>
+    {% endfor %}
+  </section>
+
+  <!-- Paper spotlights -->
+  {% for sp in home.spotlights %}
+    <section class="landing-spot">
+      <span class="landing-pill {{ sp.badge_style }}">{{ sp.badge }}</span>
+      <div class="landing-spot-head">
+        <h2>{{ sp.title }}</h2>
+        <p class="sub">{{ sp.sub }}</p>
+      </div>
+      <div class="landing-links">
+        {% for l in sp.links %}
+          <a href="{% include landing_url.liquid url=l.url %}">{{ l.text }} ›</a>
+        {% endfor %}
+      </div>
+      {% if sp.image %}
+        <div class="landing-media">
+          {% include figure.liquid loading="lazy" path=sp.image alt=sp.image_alt sizes="(min-width: 930px) 900px, 95vw" %}
+        </div>
+      {% endif %}
+      <div class="landing-points">
+        {% for p in sp.points %}
+          <div>
+            <strong>{{ p.title }}</strong><span>{{ p.text }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+
+  <!-- Research areas -->
+  <section class="landing-research">
+    <div class="landing-sec-head">
+      <span class="landing-eyebrow">{{ home.research.eyebrow }}</span>
+      <h2>{{ home.research.title }}</h2>
+      <p>{{ home.research.sub }}</p>
+    </div>
+    <div class="landing-tiles">
+      {% for t in home.research.tiles %}
+        <div class="landing-tile {{ t.size | default: 'narrow' }}{% if t.dark %} dark{% endif %}">
+          <span class="tag">{{ t.tag }}</span>
+          <h3>{{ t.title }}</h3>
+          <p>{{ t.text }}</p>
+          {% if t.image %}
+            {% include figure.liquid loading="lazy" path=t.image alt=t.image_alt class="rounded" sizes="(min-width: 930px) 600px, 95vw" %}
+          {% endif %}
+          {% if t.url %}
+            <a class="more" href="{% include landing_url.liquid url=t.url %}">{{ t.link_text | default: 'Learn more' }} ›</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- News (from _data/news.yml) -->
+  <section class="landing-news">
+    <h2>
+      <a href="{{ '/news/' | relative_url }}">{{ home.news.title | default: 'News' }}</a>
+    </h2>
+    {% assign news = site.data.news | sort: 'date' | reverse %}
+    <ul>
+      {% for item in news limit: home.news.limit %}
+        <li>
+          <time>{{ item.date | date: '%b %d, %Y' }}</time>
+          <span>{{ item.inline | emojify }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <a href="{{ '/news/' | relative_url }}">All news ›</a>
+  </section>
+
+  <!-- Bio -->
+  <section class="landing-bio">
+    <div class="landing-bio-img">
+      {% include figure.liquid loading="lazy" path=home.bio.image alt="Portrait" class="rounded" sizes="(min-width: 576px) 240px, 60vw" cache_bust=true %}
+    </div>
+    <div class="landing-bio-text">
+      <span class="landing-eyebrow">{{ home.bio.eyebrow }}</span>
+      <h2>{{ home.bio.title }}</h2>
+      <p>{{ home.bio.text }}</p>
+      <div class="landing-chips">
+        {% for c in home.bio.chips -%}
+          <span>{{ c }}</span>
+        {%- endfor %}
+      </div>
+      <a href="{% include landing_url.liquid url=home.bio.link %}">{{ home.bio.link_text }} ›</a>
+    </div>
+  </section>
+
+  <!-- Anything written in the page itself (e.g. Research at a Glance charts) -->
+  {% if content != blank %}
+    <section class="landing-extra">{{ content }}</section>
+  {% endif %}
+
+  <!-- Call to action -->
+  <section class="landing-cta">
+    <h2>{{ home.cta.title }}</h2>
+    <p>{{ home.cta.text }}</p>
+    <div class="landing-ctas">
+      {% for b in home.cta.buttons %}
+        <a class="landing-btn {{ b.style }}" href="{% include landing_url.liquid url=b.url %}">{{ b.text }}</a>
+      {% endfor %}
+    </div>
+    {% if home.cta.email -%}
+      <span class="mail">{{ home.cta.email }}</span>
+    {%- endif %}
+  </section>
+
+  {% if page.social %}
+    <div class="social">
+      <div class="contact-icons">{% social_links %}</div>
+    </div>
+  {% endif %}
+</div>

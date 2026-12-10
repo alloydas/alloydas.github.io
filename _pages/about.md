@@ -1,5 +1,5 @@
 ---
-layout: about
+layout: landing
 title: About
 permalink: /
 subtitle: >
@@ -23,24 +23,6 @@ selected_papers: true
 social: true
 chart:
   echarts: true
----
-
-I am a PhD student in the [Department of Mechanical Engineering](https://www.me.iastate.edu/) at **Iowa State University**, working in the [SCSLab](https://sites.google.com/view/scslab-isu/home) under the supervision of [Prof. Soumik Sarkar](https://www.me.iastate.edu/faculty/soumik-sarkar/).
-
-My research lies at the intersection of **computer vision**, **multi-modal representation learning**, and **agricultural AI**. I am currently working on:
-
-- **EmbodiedMAE** — a multi-modal masked autoencoder for 3D plant reconstruction from RGB images, depth maps, and point clouds, targeting Sorghum phenotyping.
-- **Lighting-robust instance segmentation** — extending SAM with a custom Lighting Convolutional Attention (LCA) module for robust segmentation under challenging illumination conditions. Accepted at **WACV 2027**.
-- **[Seeing Seizures]({{ '/projects/15_project/' | relative_url }})** — a large-scale video vs. EEG deep-learning benchmark for automated rodent seizure detection and severity grading, built on 525 hours of synchronized recordings. [[arXiv](https://arxiv.org/abs/2610.22566)]
-
-Previously, I was a Research Assistant at the [Computer Vision and Pattern Recognition Unit (CVPRU)](https://cvpru.isical.ac.in/), [Indian Statistical Institute, Kolkata](https://www.isical.ac.in/), supervised by [Prof. Umapada Pal](https://www.isical.ac.in/~umapada/). My work there focused on **scene text spotting**, **recognition**, and **editing** — resulting in publications at WACV 2024, WACV 2025, ICRA 2024, and ICPR 2024.
-
-I am a peer reviewer for [*The Visual Computer*](https://www.springer.com/journal/371) and [*Scientific Reports*](https://www.nature.com/srep/) journals, and served as a reviewer for [IEEE INSTCon 2026]({{ '/assets/pdf/certificates/instcon2026_reviewer.pdf' | relative_url }}).
-
-<h2><a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a></h2>
-
-{% include news.liquid limit=true %}
-
 ---
 
 ## Research at a Glance
@@ -152,11 +134,11 @@ I am a peer reviewer for [*The Visual Computer*](https://www.springer.com/journa
         "label": { "show": true, "fontSize": 13, "fontWeight": "bold" }
       },
       "data": [
-        { "value": 4, "name": "WACV / ICRA / ICPR", "itemStyle": { "color": "#4f8ef7" } },
+        { "value": 5, "name": "WACV / ICRA / ICPR", "itemStyle": { "color": "#4f8ef7" } },
         { "value": 3, "name": "Journals (KBS / MTA / Eco. Inf.)", "itemStyle": { "color": "#7fcfe8" } },
-        { "value": 5, "name": "ICDAR / LNCS", "itemStyle": { "color": "#5cc88a" } },
+        { "value": 4, "name": "ICDAR / ECML PKDD (LNCS)", "itemStyle": { "color": "#5cc88a" } },
         { "value": 3, "name": "Preprints / Workshops", "itemStyle": { "color": "#f7a64f" } },
-        { "value": 2, "name": "AIP / IJPRAI", "itemStyle": { "color": "#e87c7c" } }
+        { "value": 4, "name": "IJPRAI / AIP / Springer series", "itemStyle": { "color": "#e87c7c" } }
       ]
     }
   ]
