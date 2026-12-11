@@ -27,6 +27,8 @@ Existing text editing methods require font labels or rely on style transfer that
 - **Background inpainting**: fills occluded regions naturally without visible seams
 - **End-to-end training**: jointly optimized on paired synthetic and real-world data
 
+{% include figure.liquid loading="lazy" path="assets/img/faster_architecture.jpg" class="img-fluid rounded z-depth-1" caption="FASTER architecture. Stage I estimates a target style mask from the source image; Stage II translates style and content to render the new text." zoomable=true %}
+
 ### Results
 
 Quantitative comparison against state-of-the-art scene-text-editing methods (↑ higher better, FID ↓ lower better):
@@ -42,6 +44,7 @@ FASTER cuts FID (perceptual distance, lower is better) to less than a third of t
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis", "formatter": "{b}: {c} FID" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },
   "xAxis": { "type": "category", "data": ["SRNet", "SwapText", "MOSTEL", "DiffSTE", "FASTER"] },
@@ -67,6 +70,8 @@ FASTER cuts FID (perceptual distance, lower is better) to less than a third of t
 ### Qualitative Results
 
 {% include figure.liquid loading="eager" path="assets/img/faster_results.jpg" class="img-fluid rounded z-depth-1" caption="Scene-text-editing results — target text rendered into natural images while preserving font style and background texture." %}
+
+{% include figure.liquid loading="lazy" path="assets/img/faster_sota.jpg" class="img-fluid rounded z-depth-1" caption="Visual comparison of FASTER with state-of-the-art scene text editing methods on real scenes." zoomable=true %}
 
 ### Publication
 

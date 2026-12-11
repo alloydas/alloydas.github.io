@@ -23,6 +23,8 @@ chart:
 - Pre-training leveraging multilingual synthetic datasets for cross-lingual transfer
 - Strong speed-accuracy trade-off on Total-Text, CTW1500, ICDAR-15, and VinText benchmarks
 
+{% include figure.liquid loading="lazy" path="assets/img/fts_overview.jpg" class="img-fluid rounded z-depth-1" caption="Overview of FastTextSpotter: a Swin Transformer backbone with a transformer encoder-decoder, using the SAC2 attention module for faster convergence." zoomable=true %}
+
 ### Results
 
 Detection F-measure and end-to-end H-mean (full lexicon) versus state-of-the-art spotters:
@@ -36,6 +38,7 @@ Detection F-measure and end-to-end H-mean (full lexicon) versus state-of-the-art
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis", "formatter": "{b}: {c}" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },
   "xAxis": {
@@ -59,6 +62,8 @@ Detection F-measure and end-to-end H-mean (full lexicon) versus state-of-the-art
 ### Qualitative Results
 
 {% include figure.liquid loading="eager" path="assets/img/fts_results.jpg" class="img-fluid rounded z-depth-1" caption="Detected and recognized text on Total-Text, CTW1500, ICDAR-15, and VinText scenes." %}
+
+{% include figure.liquid loading="lazy" path="assets/img/fts_attention.jpg" class="img-fluid rounded z-depth-1" caption="Attention maps of the Swin-Tiny backbone, from the first layer (left) to the last (right): attention gradually locks onto the text." zoomable=true %}
 
 ### Publication
 

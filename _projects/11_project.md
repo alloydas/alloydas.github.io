@@ -26,6 +26,8 @@ State-of-the-art methods pretrain and fine-tune on natural-scene datasets and fa
 - Introduces the **Under-Water Text (UWT)** validation benchmark for noisy underwater scenes
 - Matches or exceeds existing spotters on regular and arbitrary-shaped benchmarks in both accuracy and efficiency
 
+{% include figure.liquid loading="lazy" path="assets/img/datext_framework.jpg" class="img-fluid rounded z-depth-1" caption="DA-TextSpotter: super-resolution, feature extraction and text spotting units in sequence." zoomable=true %}
+
 ### Results
 
 On the new Under-Water Text (UWT) benchmark, DA-TextSpotter more than doubles end-to-end accuracy over prior spotters:
@@ -38,6 +40,7 @@ On the new Under-Water Text (UWT) benchmark, DA-TextSpotter more than doubles en
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis", "formatter": "{b}: {c}" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },
   "xAxis": { "type": "category", "data": ["TESTR", "SwinTextSpotter", "DA-TextSpotter"] },
@@ -61,6 +64,15 @@ On the new Under-Water Text (UWT) benchmark, DA-TextSpotter more than doubles en
 ### Qualitative Results
 
 {% include figure.liquid loading="eager" path="assets/img/icra_montage.jpg" class="img-fluid rounded z-depth-1" caption="Qualitative text spotting across natural-scene and noisy underwater (UWT) images." %}
+
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    {% include figure.liquid loading="lazy" path="assets/img/datext_superres.jpg" class="img-fluid rounded z-depth-1" caption="The super-resolution unit removes noise on underwater (top) and natural (bottom) scenes." zoomable=true %}
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    {% include figure.liquid loading="lazy" path="assets/img/datext_swin_vs_resnet.jpg" class="img-fluid rounded z-depth-1" caption="A Swin Transformer backbone gives better-localized text features than ResNet-50." zoomable=true %}
+  </div>
+</div>
 
 ### Publication
 

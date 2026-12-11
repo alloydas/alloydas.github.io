@@ -34,6 +34,7 @@ chart:
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis" },
   "legend": { "data": ["RN103-22", "RN140-22"], "top": "2%" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },

@@ -32,6 +32,7 @@ chart:
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis", "formatter": "{b}: {c} ms" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },
   "xAxis": { "type": "category", "data": ["2D simulator", "3D simulator"] },

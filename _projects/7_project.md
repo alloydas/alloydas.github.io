@@ -19,6 +19,8 @@ chart:
 
 Existing Document VQA benchmarks focus on printed or structured handwritten text, limiting generalization to real-world note-taking with unstructured, multimodal content.
 
+{% include figure.liquid loading="lazy" path="assets/img/notesbank_ocr.jpg" class="img-fluid rounded z-depth-1" caption="Commercial and open OCR engines struggle on a handwritten scientific note, which motivates evaluating vision-language models directly on the page." zoomable=true %}
+
 ### Benchmark
 
 - **Evidence-Based VQA** — retrieve localized answers with bounding-box evidence
@@ -40,6 +42,7 @@ Evidence-Based VQA — even the strongest VLMs trail far behind the human baseli
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },
   "xAxis": { "type": "category", "data": ["Qwen2.5-VL", "Gemini2.5Pro", "GPT-4.5", "GPT-4o", "Human"] },
@@ -65,6 +68,8 @@ Evidence-Based VQA — even the strongest VLMs trail far behind the human baseli
 ### Qualitative Comparison
 
 {% include figure.liquid loading="eager" path="assets/img/notesbank_results.jpg" class="img-fluid rounded z-depth-1" caption="Qualitative comparison of Vision-Language Models, OCR+LLMs, and human responses on a handwritten scientific note." %}
+
+{% include figure.liquid loading="lazy" path="assets/img/notesbank_opendomain.jpg" class="img-fluid rounded z-depth-1" caption="Open-domain VQA: each query requires retrieving the right handwritten pages from a large collection before answering." zoomable=true %}
 
 ### Publication
 

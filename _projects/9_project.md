@@ -19,11 +19,15 @@ chart:
 
 The original Doc2Graph relied on monolingual text processing, limiting generalization across languages.
 
+{% include figure.liquid loading="lazy" path="assets/img/doc2graphx_overview.jpg" class="img-fluid rounded z-depth-1" caption="Doc2Graph-X overview: multilingual documents are turned into graphs using word-level (XLM-RoBERTa) or sentence-level (S-BERT) embeddings." zoomable=true %}
+
 ### Approach
 
 - Combines **XLM-RoBERTa** (word-level) and **S-BERT** (sentence-level) embeddings for language-agnostic entity detection
 - A multimodal GNN fuses textual, visual, and geometric features
 - A node classifier performs **Semantic Entity Recognition (SER)** and an edge classifier handles **Relation Extraction (RE)**
+
+{% include figure.liquid loading="lazy" path="assets/img/doc2graphx_graph.jpg" class="img-fluid rounded z-depth-1" caption="Graph-based document processing: a fully connected K-NN graph is pruned in two phases into the final entity graph." zoomable=true %}
 
 ### Results
 
@@ -38,6 +42,7 @@ Multilingual SER F1 (fine-tune on 8 languages) — Doc2Graph-X matches or beats 
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },
   "xAxis": { "type": "category", "data": ["XLM-RoBERTa", "InfoXLM", "LayoutXLM", "Doc2Graph-X"] },
@@ -62,6 +67,8 @@ Multilingual SER F1 (fine-tune on 8 languages) — Doc2Graph-X matches or beats 
 ### Multilingual Results
 
 {% include figure.liquid loading="eager" path="assets/img/doc2graphx_multilingual.jpg" class="img-fluid rounded z-depth-1" caption="Multilingual SER comparison (Input / Doc2Graph / Doc2Graph-X / Ground Truth) across Chinese, English, and French forms." %}
+
+{% include figure.liquid loading="lazy" path="assets/img/doc2graphx_linking.jpg" class="img-fluid rounded z-depth-1" caption="Multilingual entity linking on French, Chinese, German and Japanese forms." zoomable=true %}
 
 ### Publication
 

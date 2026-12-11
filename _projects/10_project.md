@@ -19,12 +19,16 @@ The **ICDAR 2025 Handwritten Notes Understanding (HNU) Challenge** is a competit
 
 Handwritten scientific documents — with complex visual structures, diverse modalities, and domain-specific shorthand — remain a largely unmet challenge for OCR-based and template-driven document AI.
 
+{% include figure.liquid loading="lazy" path="assets/img/hnu_examples.jpg" class="img-fluid rounded z-depth-1" caption="Representative examples from the HNU test set: each natural-language question is grounded in a region of a handwritten scientific note." zoomable=true %}
+
 ### Benchmark
 
 - A golden dataset of **1,000 curated question–answer pairs** grounded in 2,000 pages of authentic handwritten notes
 - Spans STEM domains: mathematics, differential equations, physics, chemistry, computer science, and engineering
 - Tasks require localizing visual evidence (boxed formulas, diagrams, text fragments) and assigning local/global category labels
 - 16 registered teams, 7 valid leaderboard submissions
+
+{% include figure.liquid loading="lazy" path="assets/img/hnu_distribution.jpg" class="img-fluid rounded z-depth-1" caption="Domain coverage of the HNU dataset: subject areas (left) and content categories with examples (right)." zoomable=true %}
 
 ### Results
 
@@ -40,6 +44,7 @@ Final leaderboard (Evidence-Based VQA) — even the best systems score low ANLS\
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },
   "xAxis": { "type": "category", "data": ["Qwen VL2.5", "Winden", "Vestige", "Kalman", "Castor", "Newtron"] },
@@ -55,6 +60,8 @@ Final leaderboard (Evidence-Based VQA) — even the best systems score low ANLS\
   ]
 }
 ```
+
+{% include figure.liquid loading="lazy" path="assets/img/hnu_results.jpg" class="img-fluid rounded z-depth-1" caption="Performance of the submitted methods on the HNU test set (ANLS* ×100, IoU ×1000, local and global accuracy)." zoomable=true %}
 
 ### Dataset Samples
 

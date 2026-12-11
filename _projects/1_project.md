@@ -74,6 +74,7 @@ The realism of the training occlusion matters a lot. Here is maize row F1 at 10 
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },
   "xAxis": { "type": "category", "data": ["Plant alone", "Bézier leaf occluders", "Unbent 3D neighbours", "Contact-solved rows"] },
@@ -112,6 +113,7 @@ Training on all modalities helps every single sensor. Distillation cuts the cros
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis" },
   "legend": { "top": "2%" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },

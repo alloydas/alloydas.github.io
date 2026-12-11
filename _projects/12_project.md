@@ -20,11 +20,15 @@ chart:
 
 Existing approaches pretrain on natural-scene text without exploiting the intermediate feature representations shared between multiple domains.
 
+{% include figure.liquid loading="lazy" path="assets/img/swintestr_diversity.jpg" class="img-fluid rounded z-depth-1" caption="Text spotting benchmark diversity: t-SNE (top) and UMAP (bottom) show distinct clusters for each dataset, motivating domain adaptation." zoomable=true %}
+
 ### Approach
 
 - A transformer baseline (**Swin-TESTR**) for both regular and arbitrary-shaped text spotting
 - Exploits intermediate representations across domains to improve transfer
 - Exhaustive evaluation demonstrating gains in accuracy and efficiency across multiple text-spotting benchmarks
+
+{% include figure.liquid loading="lazy" path="assets/img/swintestr_schematic.jpg" class="img-fluid rounded z-depth-1" caption="Swin-TESTR: a Swin backbone and transformer encoder feeding separate location and character decoders." zoomable=true %}
 
 ### Results
 
@@ -38,6 +42,7 @@ Detection H-mean across standard benchmarks plus low-resource Vietnamese (VinTex
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis", "formatter": "{b}: {c}%" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },
   "xAxis": { "type": "category", "data": ["TotalText", "CTW1500", "ICDAR-15", "VinText"] },

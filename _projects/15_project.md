@@ -33,11 +33,15 @@ chart:
 - **24,131 paired clips**: 11,934 expert-graded seizure clips (Stages 2–5) and 12,197 same-session non-seizure clips
 - Session-exclusive splits for the main benchmark, plus subject-exclusive 5-fold splits that hold out whole animals
 
+{% include figure.liquid loading="lazy" path="assets/img/seizures_paired.jpg" class="img-fluid rounded z-depth-1" caption="A paired Stage 3 seizure: four video frames (top) and the matching single-channel EEG trace with the ictal discharge (bottom)." zoomable=true %}
+
 ### Tasks
 
 - **Detection**: seizure vs. non-seizure
 - **3-class grading**: none / mild (Stages 2–3) / severe (Stages 4–5)
 - **5-class grading**: non-seizure + Racine Stages 2, 3, 4, 5
+
+{% include figure.liquid loading="lazy" path="assets/img/seizures_stages.jpg" class="img-fluid rounded z-depth-1" caption="Filmstrips for each seizure stage (S2–S5): five frames per clip, left to right in time. Severity is defined by visible behavior." zoomable=true %}
 
 ### Results
 
@@ -54,6 +58,7 @@ EEG is marginally better at detecting _whether_ a seizure happens, but video cle
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis" },
   "legend": { "data": ["Best video (SlowFast-R50)", "Best EEG (TCN)"], "top": "2%" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },
@@ -64,13 +69,13 @@ EEG is marginally better at detecting _whether_ a seizure happens, but video cle
       "name": "Best video (SlowFast-R50)",
       "type": "bar",
       "data": [0.974, 0.789, 0.675],
-      "itemStyle": { "color": "#4f8ef7", "borderRadius": [4, 4, 0, 0] }
+      "itemStyle": { "color": "#2fa868", "borderRadius": [4, 4, 0, 0] }
     },
     {
       "name": "Best EEG (TCN)",
       "type": "bar",
       "data": [0.978, 0.767, 0.563],
-      "itemStyle": { "color": "#e87c7c", "borderRadius": [4, 4, 0, 0] }
+      "itemStyle": { "color": "#b4530a", "borderRadius": [4, 4, 0, 0] }
     }
   ]
 }
@@ -80,5 +85,16 @@ EEG is marginally better at detecting _whether_ a seizure happens, but video cle
 - **Model size**: detection barely depends on the backbone. X3D-M (4M params) reaches 0.969 vs. 0.971 for R(2+1)D-18 (33M)
 - **External validation**: 0.979 mean seizure-class F1 (0.972 MCC) with subject-wise 5-fold evaluation on the public RodEpil benchmark, after re-encoding the videos to remove frame-rate shortcuts
 - **Explainability**: Grad-CAM on R(2+1)D-18 puts the activation on the animal during seizure clips
+
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    {% include figure.liquid loading="lazy" path="assets/img/seizures_modelsize.jpg" class="img-fluid rounded z-depth-1" caption="Detection macro-F1 versus model size: X3D-M (4M parameters) matches models eight times larger." zoomable=true %}
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    {% include figure.liquid loading="lazy" path="assets/img/seizures_gradcam.jpg" class="img-fluid rounded z-depth-1" caption="Grad-CAM for R(2+1)D-18: activation concentrates on the animal in seizure clips and stays diffuse in non-seizure clips." zoomable=true %}
+  </div>
+</div>
+
+{% include figure.liquid loading="lazy" path="assets/img/seizures_animals.jpg" class="img-fluid rounded z-depth-1" caption="A single frame from six different animals: appearance and posture vary across subjects, which makes unseen-animal grading hard." zoomable=true %}
 
 This study builds on the [Seizure Video–EEG Synchronisation]({{ '/projects/14_project/' | relative_url }}) data pipeline. Work done at [SCSLab, Iowa State University](https://self-aware-complex-systems-lab.github.io/).

@@ -56,6 +56,7 @@ Accuracy drops steadily from coarse (Order) to fine-grained (Species) labels, an
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis" },
   "legend": { "data": ["Swin-V2-Base (best)", "ResNet-50 (CNN baseline)"], "top": "2%" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },

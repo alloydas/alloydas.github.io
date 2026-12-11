@@ -80,6 +80,7 @@ LCA+Dec is best on every benchmark, and LCA keeps the clean-vs-variant gap very 
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis" },
   "legend": { "data": ["SAM-0 baseline", "LCA+Dec (ours)"], "top": "2%" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },

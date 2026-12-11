@@ -20,11 +20,15 @@ chart:
 
 GraphSAGE-based message passing struggles with long-range dependencies and global context, while token-based transformers lack an explicit structured representation of document elements.
 
+{% include figure.liquid loading="lazy" path="assets/img/doc2graphformer_pipeline.jpg" class="img-fluid rounded z-depth-1" caption="Doc2GraphFormer pipeline: documents become graphs, self-attention reasons over them, and three heads predict entities, clusters and links." zoomable=true %}
+
 ### Approach
 
 - Converts documents into graph representations and applies multi-head self-attention for structured parsing
 - Jointly optimizes three tasks: **Entity Recognition**, **Subgraph Clustering**, and **Entity Linking**
 - Dynamically refines entity relationships, capturing both local and global dependencies
+
+{% include figure.liquid loading="lazy" path="assets/img/doc2graphformer_arch.jpg" class="img-fluid rounded z-depth-1" caption="Doc2GraphFormer architecture: multimodal node features (text, visual, layout, geometry) pass through transformer layers before the task heads." zoomable=true %}
 
 ### Results
 
@@ -39,6 +43,7 @@ Semantic Entity Recognition (SER) and Relation Extraction (RE) F1 on FUNSD — D
 
 ```echarts
 {
+  "backgroundColor": "transparent",
   "tooltip": { "trigger": "axis" },
   "grid": { "left": "3%", "right": "4%", "bottom": "3%", "containLabel": true },
   "xAxis": { "type": "category", "data": ["BROS", "LayoutLM", "Doc2Graph", "Doc2GraphFormer+GL"] },
