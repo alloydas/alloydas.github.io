@@ -5,6 +5,16 @@
 #   inline: an HTML string (supports <strong>, <a href>, emoji, etc.)
 # ─────────────────────────────────────────────────────────────────────────────
 
+- date: "2026-12-10"
+  inline: >
+    🎉 Two short papers accepted at the <a href="https://cvpath-vision4neuro.github.io/wacv2027/">Vision for Biomedical Discovery workshop (CVPath + Vision4Neuro)</a>
+    at <strong>WACV 2027</strong> (January 4, 2027, Lake Buena Vista, Florida)!
+    <strong>Decodability Under Control</strong>, a training-free audit of molecular signal in pathology foundation models
+    [<a href="https://histopathology-eval.github.io/">project page</a>] [<a href="https://openreview.net/forum?id=ST0JbblQwz">OpenReview</a>],
+    and <strong>Seeing Seizures: Video-Based Detection and Behavioral Severity Classification in Rodents</strong>
+    [<a href="https://alloydas.github.io/EEG-seizure-classification/">project page</a>] [<a href="/assets/pdf/Seeing_Seizures_WACV2027_poster.pdf">poster</a>].
+    I'll present both in person.
+
 - date: "2026-12-08"
   inline: >
     📄 New preprint: <strong>CropCode</strong>, inverse procedural modeling of occluded row crops

@@ -64,10 +64,12 @@ PUB_EXTRAS = {
                                    "website": "https://alloydas.github.io/CropCode/",
                                    "code": "https://anonymous.4open.science/r/CropCode"},
     "das2026seeing":              {"abbr": "arXiv", "preview": "seeing_seizures.jpg",
-                                   "website": "https://alloydas.github.io/EEG-seizure-classification/"},
+                                   "website": "https://alloydas.github.io/EEG-seizure-classification/",
+                                   "poster": "Seeing_Seizures_WACV2027_poster.pdf"},
     "liu2026lightingaware":       {"abbr": "WACV", "preview": "lca.jpg"},
     "das2026notesbank":           {"abbr": "ECML PKDD", "preview": "notesbank.jpg"},
-    "bhattacharjee2026towards":   {"abbr": "arXiv"},
+    "bhattacharjee2026towards":   {"abbr": "WACV-W", "preview": "pathology_audit.jpg",
+                                   "website": "https://histopathology-eval.github.io/"},
     "chowdhury2026deep":          {"abbr": "Springer"},
     "ghosh2025overview":          {"abbr": "FIRE"},
     "pal2025icdar":               {"abbr": "ICDAR", "preview": "hnu_challenge.jpg"},
@@ -102,6 +104,10 @@ TITLE_OVERRIDES = {
 # Venue corrections keyed by DOI, for accepted papers OpenAlex still lists
 # as preprints. "type" is the BibTeX entry type to emit.
 VENUE_OVERRIDES = {
+    "10.48550/arxiv.2609.29523": {  # short version accepted at the CVPath + Vision4Neuro workshop
+        "venue": "Vision for Biomedical Discovery Workshop (CVPath + Vision4Neuro) at the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2027), non-archival short paper",
+        "type": "inproceedings",
+    },
     "10.48550/arxiv.2605.20436": {  # Lighting-aware -> accepted at WACV 2027
         "venue": "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2027)",
         "type": "inproceedings",
@@ -407,7 +413,7 @@ def work_to_bibtex(work: dict, index: int, scholar_ids: dict = None) -> str:
     # An open-access PDF link is shown as "PDF" unless a self-hosted PDF exists.
     if pdf_url and not pdf_file:
         lines.append(f"  pdf       = {{{pdf_url}}},")
-    for field in ("abbr", "preview", "website", "code"):
+    for field in ("abbr", "preview", "website", "code", "poster"):
         if extras.get(field):
             lines.append(f"  {field:<9} = {{{extras[field]}}},")
     if abstract: lines.append(f"  abstract  = {{{abstract}}},")

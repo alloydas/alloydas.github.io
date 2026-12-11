@@ -1,0 +1,86 @@
+/*******************************************************************************
+ * Night mode: "deep forest" palette. Overrides the theme's grey dark mode with
+ * a dark green page, mint links and lime-to-mint headline gradients.
+ * Loaded last in assets/css/main.scss so it wins over the theme defaults.
+ ******************************************************************************/
+
+html[data-theme="dark"] {
+  --global-bg-color: #0a1611;
+  --global-code-bg-color: #12271d;
+  --global-text-color: #e4f1e8;
+  --global-text-color-light: #9db7a6;
+  --global-theme-color: #8fe0a4;
+  --global-hover-color: #c2ec7a;
+  --global-hover-text-color: #0a1611;
+  --global-footer-bg-color: #07100c;
+  --global-footer-text-color: #9db7a6;
+  --global-footer-link-color: #8fe0a4;
+  --global-divider-color: rgba(143, 224, 164, 0.14);
+  --global-card-bg-color: #10241a;
+
+  /* Shared card tokens (Projects, Publications, CV, Repositories, About) */
+  --pj-g1: #c2ec7a;
+  --pj-g2: #6fd88f;
+  --pj-g3: #e8f7a8;
+  --pj-card: rgba(18, 44, 31, 0.72);
+  --pj-border: rgba(143, 224, 164, 0.16);
+  --pj-chip-bg: rgba(143, 224, 164, 0.1);
+  --pj-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.3);
+  --pj-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 40px rgba(0, 0, 0, 0.45);
+
+  body {
+    background:
+      radial-gradient(90% 55% at 50% 0%, rgba(47, 168, 104, 0.22) 0%, rgba(47, 168, 104, 0.06) 45%, transparent 75%),
+      linear-gradient(180deg, #0c2219 0%, #0a1611 45%, #08120e 100%);
+    background-attachment: fixed;
+    background-color: #0a1611;
+  }
+
+  .navbar {
+    background-color: rgba(10, 22, 17, 0.88) !important;
+    backdrop-filter: blur(8px);
+    border-bottom-color: rgba(143, 224, 164, 0.12) !important;
+  }
+
+  footer.fixed-bottom,
+  footer.sticky-bottom {
+    background-color: #07100c !important;
+  }
+
+  /* Hero and stat strips get a deeper green wash */
+  .abm-hero,
+  .cvm-hero,
+  .rp-profile {
+    background:
+      radial-gradient(70% 100% at 100% 0%, rgba(194, 236, 122, 0.14) 0%, transparent 60%),
+      linear-gradient(135deg, rgba(47, 168, 104, 0.22) 0%, rgba(15, 122, 74, 0.08) 100%);
+  }
+
+  .pj-stats {
+    background: linear-gradient(120deg, rgba(47, 168, 104, 0.16) 0%, rgba(194, 236, 122, 0.06) 100%);
+  }
+
+  /* Lime-to-mint gradient headlines */
+  .abm-hero h1,
+  .pj-stats .n {
+    background: linear-gradient(100deg, #e8f7a8 0%, #c2ec7a 40%, #6fd88f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Primary buttons, active chips and venue pills: lime on forest */
+  .pj-btn.primary,
+  .pj-chip.active,
+  .pj-venue {
+    background: linear-gradient(100deg, #c2ec7a 0%, #6fd88f 100%);
+    color: #0a1611 !important;
+  }
+
+  .cvm-photo img {
+    border-color: #0a1611;
+  }
+
+  /* Media panels stay light so paper figures read well, but softer */
+  --pj-media: linear-gradient(160deg, #e3efe6 0%, #eef4ea 100%);
+}
