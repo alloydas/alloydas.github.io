@@ -68,6 +68,6 @@ Evidence-Based VQA — even the strongest VLMs trail far behind the human baseli
 
 ### Publication
 
-Pal, A., Biswas, S., Das, A. et al. _NoTeS-Bank: Benchmarking Neural Transcription and Search for Scientific Notes Understanding._ 2025. (arXiv:2504.09249)
+Das, A., Biswas, S., Chattopadhyay, S., Lodh, A., Pal, A., Banerjee, P., Singh, N., Jawahar, C. V., Lladós, J., Karatzas, D. _NoTeS-Bank: Benchmarking Vision-Language Models on Unstructured Academic and Scientific Note-Taking._ ECML PKDD 2026, Lecture Notes in Computer Science, Springer. [DOI](https://doi.org/10.1007/978-3-032-37676-3_40) · [arXiv:2504.09249](https://arxiv.org/abs/2504.09249)
 
 Work done at [Habitat Lens Private Limited](https://habitatlens.in/).
