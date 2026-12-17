@@ -18,6 +18,15 @@ showcase:
     paper: https://arxiv.org/abs/2612.13988
     project_page: https://alloydas.github.io/CropCode/
 
+  - repo: alloydas/LCA-SAM
+    title: Lighting-aware SAM (LCA)
+    description: A three-gate attention adapter that keeps frozen SAM, HQ-SAM and SAM 3 accurate under lighting changes, with training and evaluation code.
+    language: Python
+    theme: Robust perception
+    venue: WACV 2027
+    paper: https://arxiv.org/abs/2605.20436
+    project_page: https://alloydas.github.io/LCA-SAM/
+
   - repo: alloydas/FASTER
     title: FASTER
     description: Font-agnostic scene text editing and rendering, replacing text in natural images while keeping its style.

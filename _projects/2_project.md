@@ -9,9 +9,10 @@ venue: "WACV 2027"
 year: 2027
 theme: "Robust perception"
 featured: true
-project_page: "https://alloydas.github.io/lighting-aware/"
-redirect: "https://alloydas.github.io/lighting-aware/"
+project_page: "https://alloydas.github.io/LCA-SAM/"
+redirect: "https://alloydas.github.io/LCA-SAM/"
 paper: "https://arxiv.org/abs/2605.20436"
+code: "https://github.com/alloydas/LCA-SAM"
 tagline: "A lightweight attention adapter that keeps SAM accurate at night, in shadow and under harsh artificial light."
 chart:
   echarts: true
